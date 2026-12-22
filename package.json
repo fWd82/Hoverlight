@@ -13,7 +13,9 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.cjs",
-    "demo": "node scripts/serve-demo.mjs",
+    "demo": "node scripts/prepare-demo.mjs && node scripts/serve-demo.mjs",
+    "prepare:demo": "node scripts/prepare-demo.mjs",
+    "package:demo": "node scripts/prepare-demo.mjs && python3 scripts/package-demo.py",
     "check": "node --check extension/content.js && node --check extension/popup.js && node --check demo/demo.js"
   },
   "devDependencies": {

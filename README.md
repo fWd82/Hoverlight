@@ -102,6 +102,8 @@ npm run demo
 
 Open **http://127.0.0.1:4173/demo/** to try the local lab. It generates a landscape video locally and uses the same content script and CSS as the extension. The demo has no audio track; it verifies player state and UI behavior.
 
+The `demo/` folder also works as a standalone landing page, with GitHub downloads and Chrome installation instructions. Run `npm run package:demo` to build its upload ZIP, or follow the [website upload guide](demo/README.md). All website assets are included inside that folder.
+
 The test suite currently contains **38 checks** for hover timing, preview selection, fullscreen transitions, native loader recovery, sound synchronization, user pause/mute choices, and cleanup.
 
 ```text

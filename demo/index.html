@@ -3,38 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hoverlight · Experiment lab</title>
-  <link rel="icon" type="image/png" href="../extension/icons/hoverlight-32.png">
+  <meta name="description" content="Bring YouTube hover previews into the spotlight. Try Hoverlight, download it from GitHub, and install it in Chrome in a few simple steps.">
+  <meta name="theme-color" content="#101012">
+  <meta property="og:title" content="Hoverlight — One hover. Nothing else.">
+  <meta property="og:description" content="A little cinema for YouTube. Try the demo and get the free Chrome extension on GitHub.">
+  <meta property="og:type" content="website">
+  <title>Hoverlight — Cinema for YouTube</title>
+  <link rel="icon" type="image/png" href="assets/hoverlight-32.png">
   <link rel="stylesheet" href="demo.css">
-  <link rel="stylesheet" href="../extension/cinema.css">
+  <link rel="stylesheet" href="assets/cinema.css">
 </head>
-<body>
+<body id="top">
+  <a class="skip-link" href="#install">Skip to installation</a>
   <main>
-    <header><a class="brand" href="/demo/"><img src="../extension/icons/hoverlight-48.png" width="30" height="30" alt=""><span>HOVERLIGHT</span></a><span class="pill">LOCAL EXPERIMENT</span></header>
-    <section class="intro">
-      <div class="eyebrow"><span class="dot"></span> A DIFFERENT WAY TO BROWSE</div>
-      <h1>One hover.<br><span>Nothing else.</span></h1>
-      <p>Let the video take the room. Hover over a card to try cinema, press <kbd>F</kbd> for fullscreen, and <kbd>Esc</kbd> to step back.</p>
-      <div class="intro-actions"><button id="start-test">Try the cinema view <span>↗</span></button><span id="test-status" role="status" aria-live="polite">Ready when you are.</span></div>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Hoverlight home"><img src="assets/hoverlight-48.png" width="32" height="32" alt=""><span>HOVERLIGHT</span></a>
+      <nav aria-label="Main navigation"><a href="#playground">Try it</a><a href="#install">How to install</a><a class="nav-github" href="https://github.com/fWd82/Hoverlight" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></nav>
+    </header>
+    <section class="intro" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="dot"></span> A DIFFERENT WAY TO BROWSE</div>
+        <h1 id="hero-title">One hover.<br><span>Nothing else.</span></h1>
+        <p>Let the video take the room. Hoverlight brings YouTube’s hover previews into a quiet cinema view, with sound and fullscreen a keypress away.</p>
+        <div class="intro-actions"><a class="button primary" href="https://github.com/fWd82/Hoverlight/archive/refs/heads/main.zip">Download for Chrome <span aria-hidden="true">↓</span></a><a class="text-link" href="#install">Installation guide <span aria-hidden="true">↗</span></a></div>
+        <p class="release-note">Free · Desktop Chrome 114+ · Install from GitHub</p>
+      </div>
+      <figure class="hero-preview">
+        <div class="preview-topbar"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>A LITTLE CINEMA, RIGHT IN YOUR BROWSER</span><span class="preview-live"><span class="dot"></span> PREVIEW</span></div>
+        <img src="assets/cinema-preview.jpg" width="1280" height="800" alt="Hoverlight’s cinema view showing a sunset demo scene, with pause, mute, fullscreen, and close controls.">
+        <figcaption><span>Same player. A little more room.</span><span>Demo scene · actual Hoverlight controls</span></figcaption>
+      </figure>
     </section>
-    <section aria-label="Preview experiments" class="grid">
-      <yt-lockup-view-model data-scene="0">
-        <a class="thumbnail coast" href="/watch?v=coast-lab" aria-label="Watch Somewhere, by the sea"><span class="sun"></span><span class="water"></span><span class="thumbnail-tag">GENERATIVE SCENE</span><span class="duration">LIVE</span><span class="hover-hint">Hover to disappear ↗</span></a>
-        <div class="meta"><span class="avatar coral">01</span><div><h3>Somewhere, by the sea</h3><p>A moving study in light & quiet</p></div></div>
-      </yt-lockup-view-model>
-      <yt-lockup-view-model data-scene="1">
-        <a class="thumbnail night" href="/watch?v=night-lab" aria-label="Watch After the last light"><span class="sun"></span><span class="water"></span><span class="thumbnail-tag">GENERATIVE SCENE</span><span class="duration">LIVE</span><span class="hover-hint">Hover to disappear ↗</span></a>
-        <div class="meta"><span class="avatar lavender">02</span><div><h3>After the last light</h3><p>A little space to slow down</p></div></div>
-      </yt-lockup-view-model>
-      <yt-lockup-view-model data-scene="2">
-        <a class="thumbnail dawn" href="/watch?v=dawn-lab" aria-label="Watch The shape of a morning"><span class="sun"></span><span class="water"></span><span class="thumbnail-tag">GENERATIVE SCENE</span><span class="duration">LIVE</span><span class="hover-hint">Hover to disappear ↗</span></a>
-        <div class="meta"><span class="avatar sage">03</span><div><h3>The shape of a morning</h3><p>New light, same horizon</p></div></div>
-      </yt-lockup-view-model>
+    <section class="feature-strip" aria-label="Hoverlight features">
+      <div><span class="feature-symbol" aria-hidden="true">↗</span><p><strong>Hover into cinema</strong><span>Your preview fills the window.</span></p></div>
+      <div><span class="feature-symbol" aria-hidden="true">♪</span><p><strong>Sound, your way</strong><span>Automatic sound. M to toggle.</span></p></div>
+      <div><span class="feature-symbol key-symbol" aria-hidden="true">F</span><p><strong>Go fullscreen</strong><span>One key in. Escape to step back.</span></p></div>
     </section>
-    <footer><p><strong>The real extension runs on YouTube.</strong> This lab uses locally generated motion. After a fullscreen attempt, <kbd>Shift+D</kbd> simulates YouTube hiding and pausing the preview.</p><div><kbd>Esc</kbd> Return <kbd>Space</kbd> Pause <kbd>M</kbd> Sound <kbd>F</kbd> Fullscreen</div></footer>
+    <section id="playground" class="playground" aria-labelledby="playground-title">
+      <div class="section-heading"><div><div class="eyebrow">01 / TAKE IT FOR A SPIN</div><h2 id="playground-title">A small escape.</h2><p>Hover a scene, or press the button. No installation needed to try it here.</p></div><div class="demo-actions"><button id="start-test" class="button secondary" type="button">Try the cinema view <span aria-hidden="true">↗</span></button><span id="test-status" role="status" aria-live="polite">Ready when you are.</span></div></div>
+      <div aria-label="Demo scenes" class="grid">
+        <yt-lockup-view-model data-scene="0">
+          <a class="thumbnail coast" href="/watch?v=coast-lab" aria-label="Try the Somewhere, by the sea demo"><span class="sun"></span><span class="water"></span><span class="thumbnail-tag">GENERATIVE SCENE / 01</span><span class="duration">DEMO</span><span class="hover-hint">Hover to disappear ↗</span></a>
+          <div class="meta"><span class="avatar coral">01</span><div><h3>Somewhere, by the sea</h3><p>A moving study in light &amp; quiet</p></div></div>
+        </yt-lockup-view-model>
+        <yt-lockup-view-model data-scene="1">
+          <a class="thumbnail night" href="/watch?v=night-lab" aria-label="Try the After the last light demo"><span class="sun"></span><span class="water"></span><span class="thumbnail-tag">GENERATIVE SCENE / 02</span><span class="duration">DEMO</span><span class="hover-hint">Hover to disappear ↗</span></a>
+          <div class="meta"><span class="avatar lavender">02</span><div><h3>After the last light</h3><p>A little space to slow down</p></div></div>
+        </yt-lockup-view-model>
+        <yt-lockup-view-model data-scene="2">
+          <a class="thumbnail dawn" href="/watch?v=dawn-lab" aria-label="Try the The shape of a morning demo"><span class="sun"></span><span class="water"></span><span class="thumbnail-tag">GENERATIVE SCENE / 03</span><span class="duration">DEMO</span><span class="hover-hint">Hover to disappear ↗</span></a>
+          <div class="meta"><span class="avatar sage">03</span><div><h3>The shape of a morning</h3><p>New light, same horizon</p></div></div>
+        </yt-lockup-view-model>
+      </div>
+      <div class="demo-note"><p>These scenes are generated locally and have no audio track. The extension uses YouTube’s own video previews.</p><div class="key-legend"><span><kbd>Space</kbd> Pause</span><span><kbd>M</kbd> Sound</span><span><kbd>F</kbd> Fullscreen</span><span><kbd>Esc</kbd> Return</span></div></div>
+    </section>
+    <section id="install" class="install-section" aria-labelledby="install-title">
+      <div class="section-heading"><div><div class="eyebrow">02 / MAKE IT YOURS</div><h2 id="install-title">A few clicks.<br><span>Then just hover.</span></h2><p>Install the free extension from GitHub. Chrome Web Store installation is coming later.</p></div><a class="text-link" href="https://github.com/fWd82/Hoverlight#install" target="_blank" rel="noopener noreferrer">Read the full guide on GitHub <span aria-hidden="true">↗</span></a></div>
+      <div class="install-layout">
+        <ol class="install-steps">
+          <li><span class="step-number">01</span><div><h3>Download &amp; unzip</h3><p><a href="https://github.com/fWd82/Hoverlight/archive/refs/heads/main.zip">Download Hoverlight from GitHub</a>, then extract the ZIP. You’ll get a folder called <code>Hoverlight-main</code>.</p></div></li>
+          <li><span class="step-number">02</span><div><h3>Open Chrome’s extensions page</h3><p>Copy this address, paste it into Chrome’s address bar, and press Enter.</p><div class="copy-address"><input id="extensions-address" aria-label="Chrome extensions page address" value="chrome://extensions" readonly spellcheck="false"><button id="copy-address" type="button" aria-describedby="copy-status">Copy address</button></div><span id="copy-status" class="small-status" role="status" aria-live="polite"></span></div></li>
+          <li><span class="step-number">03</span><div><h3>Load the extension folder</h3><p>Turn on <strong>Developer mode</strong> in the top right, then click <strong>Load unpacked</strong>. Open <code>Hoverlight-main</code> and select its <strong><code>extension</code></strong> folder.</p><p class="folder-tip">Choose <code>extension</code> itself — the folder with <code>manifest.json</code> inside.</p></div></li>
+          <li><span class="step-number">04</span><div><h3>Refresh YouTube. Find your moment.</h3><p>Open or refresh <a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">YouTube</a>. Hover over a regular video thumbnail until its native preview begins. Pin Hoverlight in Chrome’s extensions menu for settings.</p></div></li>
+        </ol>
+        <aside class="folder-guide" aria-labelledby="folder-guide-title"><div class="eyebrow">THE FOLDER TO SELECT</div><h3 id="folder-guide-title">One level further in.</h3><p>After extracting the GitHub ZIP, choose this folder when Chrome asks.</p><div class="folder-tree" role="img" aria-label="Inside Hoverlight-main, select the extension folder, which contains manifest.json, content.js, and icons."><div class="tree-root"><span aria-hidden="true">▱</span> Hoverlight-main</div><div class="tree-nested"><div class="tree-selected"><span aria-hidden="true">▱</span> extension <span class="select-tag">SELECT THIS</span></div><div class="tree-files"><span>manifest.json</span><span>content.js</span><span>icons/</span></div><div class="tree-muted">demo/</div><div class="tree-muted">README.md</div></div></div><p class="folder-footnote">Keep this folder on your computer. Chrome loads the extension from it.</p></aside>
+      </div>
+    </section>
+    <section class="questions" aria-labelledby="questions-title"><div><div class="eyebrow">03 / GOOD TO KNOW</div><h2 id="questions-title">Before you disappear.</h2></div><div class="faq-list">
+      <details><summary>Will it work with every video?</summary><p>Hoverlight expands regular videos when YouTube provides an actual playing hover preview. Shorts and thumbnails without a video preview won’t expand. YouTube controls preview length and quality, and layout changes can affect compatibility.</p></details>
+      <details><summary>What about sound and fullscreen?</summary><p>Automatic sound is on by default. Chrome may ask for a click before allowing it; use Unmute if needed. Press F or click Fullscreen to enter fullscreen. Escape returns to window cinema, then Escape again returns to browsing.</p></details>
+      <details><summary>Does it block ads or track me?</summary><p>Hoverlight does not block ads or provide YouTube Premium features. Its settings stay on your device. Titles, links, and player state are processed locally to run the preview, with no analytics or developer server connection. Read the <a href="https://github.com/fWd82/Hoverlight#privacy-and-permissions" target="_blank" rel="noopener noreferrer">privacy and permissions notes</a>.</p></details>
+      <details><summary>How do I update or remove it?</summary><p>Download the latest GitHub ZIP, extract it, and replace the files in your existing extension folder. Click Reload on Hoverlight at <code>chrome://extensions</code>, then refresh YouTube. You can switch it off or remove it from that same page.</p></details>
+    </div></section>
+    <section class="closing-cta" aria-label="Download Hoverlight"><div><span class="eyebrow">LESS AROUND IT. MORE OF THE MOMENT.</span><h2>Your next video.<br><span>A little more cinematic.</span></h2></div><a class="button primary" href="https://github.com/fWd82/Hoverlight/archive/refs/heads/main.zip">Get Hoverlight <span aria-hidden="true">↓</span></a></section>
+    <footer class="site-footer"><div><a class="brand" href="#top"><img src="assets/hoverlight-32.png" width="24" height="24" alt=""><span>HOVERLIGHT</span></a><p>An independent experiment. Not affiliated with YouTube or Google.</p></div><div class="footer-links"><a href="https://github.com/fWd82/Hoverlight" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a><a href="https://github.com/fWd82/Hoverlight/issues" target="_blank" rel="noopener noreferrer">Report an issue ↗</a><a href="#install">Install guide ↑</a></div></footer>
   </main>
   <div id="video-preview" hidden><ytd-video-preview-loader><div class="ytdVideoPreviewLoaderVideoPreviewContainer"><ytd-video-preview><a id="preview-link"><div class="html5-video-player" id="inline-preview-player"><div class="html5-video-container"><video muted playsinline></video></div></div></a><button class="ytmMuteButtonButton" type="button" aria-label="Unmute" title="Unmute">Unmute</button></ytd-video-preview></div></ytd-video-preview-loader></div>
-  <script src="../extension/content.js"></script>
+  <script src="assets/cinema.js"></script>
   <script src="demo.js"></script>
 </body>
 </html>

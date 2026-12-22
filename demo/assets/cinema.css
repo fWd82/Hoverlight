@@ -1,0 +1,85 @@
+/* Keep the native player and its ancestry intact: moving it would stop previews. */
+html[data-yhc-active], html[data-yhc-active] body {
+  overflow: hidden !important;
+  background: #000 !important;
+}
+/* A backdrop covers the feed. Never hide the player's ancestors: YouTube
+   observes their visibility and tears down the preview when they are hidden. */
+html[data-yhc-active] [data-yhc-path] {
+  visibility: visible !important;
+  transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  rotate: none !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  perspective: none !important;
+  contain: none !important;
+  container-type: normal !important;
+  content-visibility: visible !important;
+  overflow: visible !important;
+  clip: auto !important;
+  clip-path: none !important;
+  will-change: auto !important;
+  opacity: 1 !important;
+  isolation: auto !important;
+  z-index: auto !important;
+}
+/* Fullscreen can make YouTube permanently hide its shared hover loader. Keep
+   this native player path rendered until the user closes cinema. */
+html[data-yhc-active] [data-yhc-pinned] {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+html[data-yhc-active] [data-yhc-stage] {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #000 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  z-index: 2147483645 !important;
+}
+html[data-yhc-active] video[data-yhc-video] {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+  background: #000 !important;
+  transform: none !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 2147483646 !important;
+}
+html[data-yhc-active] #yhc-controls {
+  display: block !important;
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  visibility: visible !important;
+  pointer-events: none !important;
+  z-index: 2147483647 !important;
+}

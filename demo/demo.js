@@ -4,6 +4,29 @@
   const video = preview.querySelector('video');
   const previewShell = preview.querySelector('.ytdVideoPreviewLoaderVideoPreviewContainer');
   const nativeSound = preview.querySelector('.ytmMuteButtonButton');
+  const status = document.querySelector('#test-status');
+  const address = document.querySelector('#extensions-address');
+  document.querySelector('#copy-address').addEventListener('click', async () => {
+    const copyStatus = document.querySelector('#copy-status');
+    try {
+      await navigator.clipboard.writeText(address.value);
+      copyStatus.textContent = 'Copied. Paste it into Chrome’s address bar.';
+    } catch {
+      address.focus();
+      address.select();
+      copyStatus.textContent = 'Address selected. Press Ctrl+C (⌘C on Mac) to copy.';
+    }
+  });
+  // Demo cards have local fixture URLs so the shared controller can match them.
+  // The demo's watch action opens real YouTube rather than a nonexistent fixture.
+  document.addEventListener('click', event => {
+    const path = event.composedPath();
+    if (!path.some(node => node instanceof Element && node.id === 'yhc-controls')) return;
+    if (!path.some(node => node instanceof Element && node.id === 'watch')) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    location.assign('https://www.youtube.com/');
+  }, true);
   nativeSound.addEventListener('click', event => {
     event.preventDefault();
     const muted = nativeSound.getAttribute('aria-label') === 'Mute';
@@ -79,18 +102,39 @@
     if (!video.srcObject) video.srcObject = canvas.captureStream(24);
     await video.play();
   }
-  cards.forEach(card => {
-    card.addEventListener('pointerenter', () => start(card));
-    card.querySelector('a').addEventListener('click', event => { event.preventDefault(); });
-  });
-  document.querySelector('#start-test').addEventListener('click', async () => {
-    await start(cards[0]);
+  async function activate(card) {
+    try {
+      await start(card);
+    } catch {
+      preview.hidden = true;
+      cancelAnimationFrame(frames); frames = null;
+      status.textContent = 'Try this demo in desktop Chrome. The download and install guide are still available.';
+      return;
+    }
     // The lab's explicit test button emulates a card hover for keyboard/UI testing.
     document.querySelector('#start-test').dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
-    cards[0].querySelector('a').dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+    card.querySelector('a').dispatchEvent(new PointerEvent('pointerover', { bubbles: true, pointerType: 'mouse' }));
+  }
+  cards.forEach(card => {
+    card.addEventListener('pointerenter', () => start(card).catch(() => {
+      status.textContent = 'Use Try the cinema view to start the demo.';
+    }));
+    card.querySelector('a').addEventListener('click', event => {
+      event.preventDefault();
+      activate(card);
+    });
   });
+  document.querySelector('#start-test').addEventListener('click', () => activate(cards[0]));
   new MutationObserver(() => {
     const isActive = document.documentElement.hasAttribute('data-yhc-active');
+    if (isActive && !expanded) {
+      const controls = document.querySelector('#yhc-controls')?.shadowRoot;
+      const watch = controls?.querySelector('#watch');
+      if (watch) { watch.href = 'https://www.youtube.com/'; watch.textContent = 'Open YouTube ↗'; }
+      const title = controls?.querySelector('h2');
+      if (title) title.textContent += ' · Demo scene';
+      status.textContent = 'Cinema is open. Press Esc to return.';
+    }
     if (expanded && !isActive) {
       preview.hidden = true;
       cancelAnimationFrame(frames); frames = null;
