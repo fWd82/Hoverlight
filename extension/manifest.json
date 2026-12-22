@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Hoverlight — Cinema for YouTube",
+  "version": "0.2.4",
+  "description": "Hover a YouTube video. Bring it into the spotlight with cinema view and automatic sound. Escape returns to browsing.",
+  "minimum_chrome_version": "114",
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/hoverlight-16.png",
+    "32": "icons/hoverlight-32.png",
+    "48": "icons/hoverlight-48.png",
+    "128": "icons/hoverlight-128.png"
+  },
+  "action": {
+    "default_title": "Hoverlight",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/hoverlight-16.png",
+      "32": "icons/hoverlight-32.png",
+      "48": "icons/hoverlight-48.png",
+      "128": "icons/hoverlight-128.png"
+    }
+  },
+  "content_scripts": [{
+    "matches": ["https://www.youtube.com/*"],
+    "css": ["cinema.css"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}

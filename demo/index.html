@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoverlight · Experiment lab</title>
+  <link rel="icon" type="image/png" href="../extension/icons/hoverlight-32.png">
+  <link rel="stylesheet" href="demo.css">
+  <link rel="stylesheet" href="../extension/cinema.css">
+</head>
+<body>
+  <main>
+    <header><a class="brand" href="/demo/"><img src="../extension/icons/hoverlight-48.png" width="30" height="30" alt=""><span>HOVERLIGHT</span></a><span class="pill">LOCAL EXPERIMENT</span></header>
+    <section class="intro">
+      <div class="eyebrow"><span class="dot"></span> A DIFFERENT WAY TO BROWSE</div>
+      <h1>One hover.<br><span>Nothing else.</span></h1>
+      <p>Let the video take the room. Hover over a card to try cinema, press <kbd>F</kbd> for fullscreen, and <kbd>Esc</kbd> to step back.</p>
+      <div class="intro-actions"><button id="start-test">Try the cinema view <span>↗</span></button><span id="test-status" role="status" aria-live="polite">Ready when you are.</span></div>
+    </section>
+    <section aria-label="Preview experiments" class="grid">
+      <yt-lockup-view-model data-scene="0">
+        <a class="thumbnail coast" href="/watch?v=coast-lab" aria-label="Watch Somewhere, by the sea"><span class="sun"></span><span class="water"></span><span class="thumbnail-tag">GENERATIVE SCENE</span><span class="duration">LIVE</span><span class="hover-hint">Hover to disappear ↗</span></a>
+        <div class="meta"><span class="avatar coral">01</span><div><h3>Somewhere, by the sea</h3><p>A moving study in light & quiet</p></div></div>
+      </yt-lockup-view-model>
+      <yt-lockup-view-model data-scene="1">
+        <a class="thumbnail night" href="/watch?v=night-lab" aria-label="Watch After the last light"><span class="sun"></span><span class="water"></span><span class="thumbnail-tag">GENERATIVE SCENE</span><span class="duration">LIVE</span><span class="hover-hint">Hover to disappear ↗</span></a>
+        <div class="meta"><span class="avatar lavender">02</span><div><h3>After the last light</h3><p>A little space to slow down</p></div></div>
+      </yt-lockup-view-model>
+      <yt-lockup-view-model data-scene="2">
+        <a class="thumbnail dawn" href="/watch?v=dawn-lab" aria-label="Watch The shape of a morning"><span class="sun"></span><span class="water"></span><span class="thumbnail-tag">GENERATIVE SCENE</span><span class="duration">LIVE</span><span class="hover-hint">Hover to disappear ↗</span></a>
+        <div class="meta"><span class="avatar sage">03</span><div><h3>The shape of a morning</h3><p>New light, same horizon</p></div></div>
+      </yt-lockup-view-model>
+    </section>
+    <footer><p><strong>The real extension runs on YouTube.</strong> This lab uses locally generated motion. After a fullscreen attempt, <kbd>Shift+D</kbd> simulates YouTube hiding and pausing the preview.</p><div><kbd>Esc</kbd> Return <kbd>Space</kbd> Pause <kbd>M</kbd> Sound <kbd>F</kbd> Fullscreen</div></footer>
+  </main>
+  <div id="video-preview" hidden><ytd-video-preview-loader><div class="ytdVideoPreviewLoaderVideoPreviewContainer"><ytd-video-preview><a id="preview-link"><div class="html5-video-player" id="inline-preview-player"><div class="html5-video-container"><video muted playsinline></video></div></div></a><button class="ytmMuteButtonButton" type="button" aria-label="Unmute" title="Unmute">Unmute</button></ytd-video-preview></div></ytd-video-preview-loader></div>
+  <script src="../extension/content.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

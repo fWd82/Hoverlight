@@ -1,0 +1,22 @@
+{
+  "name": "hoverlight",
+  "version": "0.2.4",
+  "private": true,
+  "description": "A local Chrome extension that expands YouTube's existing hover preview.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fWd82/Hoverlight.git"
+  },
+  "homepage": "https://github.com/fWd82/Hoverlight#readme",
+  "bugs": {
+    "url": "https://github.com/fWd82/Hoverlight/issues"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "demo": "node scripts/serve-demo.mjs",
+    "check": "node --check extension/content.js && node --check extension/popup.js && node --check demo/demo.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

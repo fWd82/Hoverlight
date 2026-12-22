@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoverlight</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header><img class="mark" src="icons/hoverlight-48.png" width="30" height="30" alt=""><span>HOVERLIGHT</span><span class="tag">EXPERIMENT</span></header>
+  <h1>Less around.<br>More video.</h1>
+  <p>Hover a YouTube thumbnail. When its preview starts, the rest fades away.</p>
+  <label class="setting"><span>Enable Hoverlight</span><input id="enabled" type="checkbox" role="switch" checked></label>
+  <label class="setting"><span>Start with sound<small>Unmute previews automatically</small></span><input id="auto-unmute" type="checkbox" role="switch" checked></label>
+  <label class="delay" for="delay">Hover delay <output id="delay-value">0.7s</output></label>
+  <input id="delay" type="range" min="300" max="2500" step="100" value="700">
+  <div class="scale"><span>Quick</span><span>Deliberate</span></div>
+  <div class="keys"><span title="Leave fullscreen first, then return to the feed"><kbd>Esc</kbd> Back</span><span><kbd>M</kbd> Sound</span><span title="Toggle fullscreen without closing the preview"><kbd>F</kbd> Fullscreen</span></div>
+  <p class="note">Uses YouTube’s native preview. Availability, quality, and playback length depend on YouTube. This extension does not block ads.</p>
+  <div id="status" role="status" aria-live="polite"></div>
+  <script src="popup.js"></script>
+</body>
+</html>
