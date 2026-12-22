@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="extension/icons/hoverlight-128.png" alt="Hoverlight icon" width="96" height="96">
+  <img src="assets/icons/hoverlight-128.png" alt="Hoverlight icon" width="96" height="96">
   <h1>Hoverlight</h1>
   <p><strong>Hover a video. Bring it into the spotlight.</strong></p>
   <p>A distraction-free cinema view for YouTube’s native hover previews.</p>
